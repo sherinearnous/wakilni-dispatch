@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wakilni-dispatch
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt && python unpack.py
+    startCommand: cd app && gunicorn --bind 0.0.0.0:$PORT --workers 1 --threads 8 --timeout 180 wsgi:application
+    healthCheckPath: /healthz
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: TZ
+        value: Asia/Beirut
+      - key: WAKILNI_DISPATCH_SECRET
+        generateValue: true
+      - key: WAKILNI_SECRET_KEY
+        generateValue: true
+      - key: WAKILNI_DEMO_PASSWORD
+        sync: false
