@@ -22,4 +22,4 @@ Unzip `wakilni_app.zip`, install Flask (`pip install flask`), then run `python w
 
 - Render's free plan keeps the service awake through a self-ping every 10 minutes, so the live clock keeps running.
 - The SQLite file lives on the instance's disk. A redeploy or platform restart resets it to the copy in `wakilni_app.zip`, after which the engine catches up to the current time.
-- Set `WAKILNI_DEMO_PASSWORD` (at least 12 characters) in Render to allow edits on the database site (user `professor`). Visitors can browse it read-only.
+- **Editing the database site:** sign in to Wakilni Dispatch as admin, then open the database site from the sidebar. Admins can add and edit orders, shipments and every other record; new records use the current time, and new WH001 orders are picked up by Dispatch within about 20 seconds. Visitors who are not signed in can browse the live data read-only.
